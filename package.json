@@ -1,0 +1,14 @@
+{
+  "name": "yolchi",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Avtobus, poyezd va samolyot chiptalari: React + Python gateway + Node.js servis",
+  "type": "module",
+  "scripts": {
+    "setup": "node scripts/setup.mjs",
+    "dev": "node scripts/dev.mjs",
+    "test": "node scripts/test.mjs",
+    "test:node": "npm test --prefix service",
+    "build": "npm run build --prefix frontend"
+  }
+}
