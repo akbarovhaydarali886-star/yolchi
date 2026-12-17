@@ -18,7 +18,7 @@ import time
 import uuid
 from collections import defaultdict, deque
 from contextlib import asynccontextmanager
-from datetime import date
+from datetime import date, datetime, timedelta, timezone
 from typing import Annotated, Any, Literal
 
 import httpx
@@ -35,6 +35,8 @@ BOOKING_LIMIT_PER_MIN = int(os.getenv("BOOKING_LIMIT_PER_MIN", "10"))
 AUTH_LIMIT_PER_MIN = int(os.getenv("AUTH_LIMIT_PER_MIN", "10"))
 CORS_ORIGINS = os.getenv("CORS_ORIGINS", "http://localhost:5180,http://127.0.0.1:5180").split(",")
 # Bepul hostingda uxlab qolgan Node servis ~50 s da uyg'onadi: u yerda bu qiymat kattaroq qo'yiladi
+# Toshkent vaqti (UTC+5, yozgi vaqt yo'q): server qaysi zonada bo'lishidan qat'i nazar
+TASHKENT = timezone(timedelta(hours=5))
 NODE_TIMEOUT = float(os.getenv("NODE_TIMEOUT_SECONDS", "10"))
 
 logging.basicConfig(level=logging.INFO, format="[gateway] %(message)s")
@@ -253,7 +255,7 @@ async def health(request: Request):
         node = r.json()
     except httpx.TransportError:
         node = {"status": "down"}
-    return {"gateway": "ok", "node": node.get("status"), "time": time.strftime("%Y-%m-%d %H:%M:%S")}
+    return {"gateway": "ok", "node": node.get("status"), "time": datetime.now(TASHKENT).strftime("%Y-%m-%d %H:%M:%S")}
 
 
 def _auth_guard(request: Request) -> None:
