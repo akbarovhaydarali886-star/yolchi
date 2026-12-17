@@ -44,4 +44,4 @@ services:
           name: yolchi-core
           envVarKey: INTERNAL_KEY
       - key: CORS_ORIGINS
-        value: https://yolchi.vercel.app
+        value: https://yolchi-ruddy.vercel.app

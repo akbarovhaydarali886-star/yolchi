@@ -4,6 +4,15 @@ O'zbekiston bo'ylab va xorijga reyslarni qidirish, chipta bron qilish va eng yaq
 
 Loyiha **backend portfolio** uchun yozilgan: asosiy e'tibor servislar orasidagi aloqa, parallel bronlarda ortiqcha sotuvning oldini olish, validatsiya, keshlash va testlarga qaratilgan.
 
+**Jonli demo:** https://yolchi-ruddy.vercel.app
+(frontend Vercel'da; backend Render'ning bepul tarifida: uzoq vaqt so'rovsiz qolsa, birinchi ochilishda ma'lumotlar 1 daqiqagacha yuklanishi mumkin)
+
+| Qism | Manzil |
+|---|---|
+| Sayt (React, Vercel) | https://yolchi-ruddy.vercel.app |
+| Python gateway (Render) | https://yolchi-gateway.onrender.com/api/health |
+| API hujjatlari (Swagger) | https://yolchi-gateway.onrender.com/docs |
+
 ![Bosh sahifa](docs/screenshots/home.jpg)
 
 ![Yo'lchi haqida](docs/screenshots/about.jpg)
