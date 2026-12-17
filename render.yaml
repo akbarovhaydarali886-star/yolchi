@@ -1,0 +1,47 @@
+# Render Blueprint: backend ikki servis (bepul tarif, Frankfurt).
+# Frontend Vercel'da: frontend/vercel.json /api so'rovlarini yolchi-gateway'ga uzatadi.
+services:
+  # Node.js core: biznes-logika, SQLite, bron. Faqat gateway INTERNAL_KEY bilan murojaat qiladi.
+  - type: web
+    name: yolchi-core
+    runtime: node
+    plan: free
+    region: frankfurt
+    rootDir: service
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: HOST
+        value: 0.0.0.0
+      - key: INTERNAL_KEY
+        generateValue: true
+      - key: JWT_SECRET
+        generateValue: true
+
+  # Python gateway: so'rovni qabul qiladi, tekshiradi, keshlaydi va Node'ga uzatadi.
+  - type: web
+    name: yolchi-gateway
+    runtime: python
+    plan: free
+    region: frankfurt
+    rootDir: gateway
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT --proxy-headers --forwarded-allow-ips '*'
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: NODE_SERVICE_URL
+        value: https://yolchi-core.onrender.com
+      - key: NODE_TIMEOUT_SECONDS
+        value: "75"
+      - key: INTERNAL_KEY
+        fromService:
+          type: web
+          name: yolchi-core
+          envVarKey: INTERNAL_KEY
+      - key: CORS_ORIGINS
+        value: https://yolchi.vercel.app

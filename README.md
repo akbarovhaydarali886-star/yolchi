@@ -89,6 +89,20 @@ npm test
 - `gateway/tests`: ichki kalit va so'rov ID'sini uzatish, kesh, validatsiya (noto'g'ri so'rov Node'ga yetib bormaydi), telefonni normallashtirish, xatolarni uzatish, Node o'chganda `503`, rate-limit, ro'yxatdan o'tish validatsiyasi, `Authorization` uzatilishi (keshlanmaydi), kirishga urinishlar cheklovi
 - `service/test/auth.test.js`: parol xeshi (scrypt), token imzosi va muddati, ro'yxatdan o'tish, hudud tanlash va foydalanuvchi bronlari
 
+## Deploy
+
+| Qism | Hosting | Sozlama |
+|---|---|---|
+| React frontend | Vercel | `frontend/` papkasi, [frontend/vercel.json](frontend/vercel.json): `/api/*` so'rovlari Render'dagi gateway'ga uzatiladi, qolgan yo'llar `index.html` (SPA) |
+| Python gateway | Render, `yolchi-gateway` | [render.yaml](render.yaml): `uvicorn`, `NODE_SERVICE_URL`, `INTERNAL_KEY`, `NODE_TIMEOUT_SECONDS=75` |
+| Node.js core | Render, `yolchi-core` | [render.yaml](render.yaml): `HOST=0.0.0.0`, `NODE_ENV=production`, `INTERNAL_KEY` va `JWT_SECRET` tasodifiy yaratiladi |
+
+Brauzer faqat Vercel domeni bilan gaplashadi, shuning uchun CORS kerak bo'lmaydi. Production'da `INTERNAL_KEY` yoki `JWT_SECRET` berilmasa, Node servis ishga tushmaydi: ochiq repodagi dev kalitlar ishlatilmaydi.
+
+Bepul tarif cheklovlari:
+- Render'ning bepul servislari 15 daqiqa so'rovsiz qolsa uxlaydi; birinchi so'rov 50 soniyagacha kutadi. Gateway shu sababli Node'ni 75 soniyagacha kutadi.
+- SQLite fayli servis diskida turadi va bepul tarifda har deploy yoki qayta ishga tushishda o'chadi. Reyslar va vokzallar ishga tushganda qayta yaratiladi, lekin bronlar va foydalanuvchilar saqlanmaydi. Doimiy saqlash uchun keyingi qadam: PostgreSQL.
+
 ## API
 
 Barcha endpointlar gateway orqali, `/api` prefiksi bilan:
